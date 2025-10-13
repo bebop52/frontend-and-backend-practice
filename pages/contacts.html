@@ -1,34 +1,166 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Контакты</title>
-    <link rel="stylesheet" href="../style/styles.css">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
     <style>
-        /* Стили для модального окна */
-        dialog::backdrop {
-            background: rgba(0, 0, 0, 0.6);
-            animation: fadeIn 0.3s ease;
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
         }
-
-        dialog {
-            position: absolute;
-            top: 8%;
-            left: 35%;
-            border: none;
-            border-radius: 15px;
-            padding: 0;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-            animation: slideIn 0.3s ease;
-            width: 500px;
-            height: 800px;
-            overflow-y: auto;
+        
+        .container {
+            max-width: 900px;
             background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid #e1e8ed;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 30px 40px;
+            margin-bottom: 25px;
+            text-align: center;
+            border-radius: 0;
+        }
+        
+        .header h1 {
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 0;
+        }
+        
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.1);
+            border: 1px solid #e1e8ed;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            padding-left: 15px;
+            border-left: 5px solid #3498db;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 2px solid #e1e8ed;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-link {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+            border: 2px solid transparent;
+        }
+        
+        .nav-link:hover {
+            background: linear-gradient(135deg, #2980b9, #1f618d);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+            border: 2px solid #3498db;
+        }
+        
+        .nav-link.active {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            box-shadow: 0 4px 8px rgba(44, 62, 80, 0.3);
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
             border: 1px solid #e1e8ed;
         }
-
+        
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 17px;
+            padding: 12px 20px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-info strong {
+            color: #2c3e50;
+            font-weight: 700;
+        }
+        
+        .contact-item {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e1e8ed;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.2);
+        }
+        
+        .contact-button {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 30px auto 0;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.3);
+        }
+        
+        .contact-button:hover {
+            background: linear-gradient(135deg, #2980b9, #1f618d);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.4);
+        }
+        
         .modal-header {
             background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
             color: white;
@@ -46,241 +178,99 @@
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
 
-        .modal-content {
-            padding: 30px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #2c3e50;
-            font-size: 16px;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e1e8ed;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            box-sizing: border-box;
-            background: white;
-            color: #2c3e50;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #3498db;
-            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .form-group textarea {
-            min-height: 120px;
-            resize: vertical;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .modal-actions {
-            display: flex;
-            gap: 15px;
-            justify-content: flex-end;
-            margin-top: 25px;
-        }
-
-        .modal-btn {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            font-weight: 600;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        .modal-btn-primary {
-            background: linear-gradient(135deg, #3498db, #2980b9);
-            color: white;
-        }
-
-        .modal-btn-primary:hover {
-            background: linear-gradient(135deg, #2980b9, #1f618d);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
-        }
-
-        .modal-btn-secondary {
-            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
-            color: white;
-        }
-
-        .modal-btn-secondary:hover {
-            background: linear-gradient(135deg, #7f8c8d, #6c7b7d);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(127, 140, 141, 0.4);
-        }
-
         .required {
             color: #e74c3c;
         }
-
-        .contact-button {
-            display: block;
-            width: 100%;
-            max-width: 300px;
-            margin: 30px auto 0;
-            padding: 15px 30px;
-            background: linear-gradient(135deg, #3498db, #2980b9);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.3);
-        }
-
-        .contact-button:hover {
-            background: linear-gradient(135deg, #2980b9, #1f618d);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.4);
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin: 25px 0;
-        }
-
-        .contact-item {
-            background: linear-gradient(135deg, #ffffff, #f8fafc);
-            padding: 20px;
-            border-radius: 12px;
-            border-left: 5px solid #3498db;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            transition: all 0.3s ease;
-            border: 1px solid #e1e8ed;
-        }
-
-        .contact-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.2);
-        }
-
-        .contact-item h3 {
-            color: #2c3e50;
-            margin-bottom: 10px;
-            font-size: 18px;
-            font-weight: 700;
-        }
-
-        .contact-item p {
-            color: #5d6d7e;
-            margin: 0;
-            font-size: 16px;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes slideIn {
-            from { 
-                opacity: 0;
-                transform: translateY(-50px) scale(0.9);
-            }
-            to { 
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        /* Адаптивность */
+        
         @media (max-width: 768px) {
-            dialog {
-                margin: 20px;
-                width: calc(100vw - 40px);
+            .container {
+                margin: 10px;
             }
             
-            .modal-actions {
+            .header {
+                padding: 25px;
+            }
+            
+            .navigation {
                 flex-direction: column;
+                align-items: center;
             }
             
-            .modal-btn {
+            .nav-link {
                 width: 100%;
+                max-width: 250px;
+                text-align: center;
             }
             
-            .contact-grid {
-                grid-template-columns: 1fr;
+            .header h1 {
+                font-size: 26px;
             }
             
-            .contact-button {
-                max-width: 100%;
+            .section {
+                padding: 20px;
             }
         }
-
+        
         @media (max-width: 480px) {
-            .modal-content {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
                 padding: 20px;
             }
             
-            .modal-header {
+            .header {
                 padding: 20px;
             }
             
-            .modal-header h2 {
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .section-title {
                 font-size: 20px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="container py-4">
         <div class="header">
-            <h1>Контакты</h1>
+            <h1 class="mb-0">Контакты</h1>
         </div>
         
-        <div class="content">
-            <div class="section">
-                <div class="section-title">Наши контакты</div>
-                
-                <div class="contact-info">
-                    <p><strong>Электронная почта:</strong> semen190406@gmail.com</p>
-                    <p><strong>Адрес:</strong> г. Москва, ул. Примерная, д.52</p>
-                </div>
+        <div class="section">
+            <div class="section-title">Наши контакты</div>
+            
+            <div class="contact-info">
+                <p><strong>Электронная почта:</strong> semen190406@gmail.com</p>
+                <p><strong>Адрес:</strong> г. Москва, ул. Примерная, д.52</p>
+            </div>
 
-                <div class="contact-grid">
+            <div class="row mt-4">
+                <div class="col-md-4 mb-3">
                     <div class="contact-item">
                         <h3>Телефон</h3>
                         <p>+7 (525) 252-52-52</p>
                     </div>
+                </div>
+                <div class="col-md-4 mb-3">
                     <div class="contact-item">
                         <h3>Время работы</h3>
                         <p>не работаю</p>
                     </div>
+                </div>
+                <div class="col-md-4 mb-3">
                     <div class="contact-item">
                         <h3>Социальные сети</h3>
                         <p>VK, Telegram, WhatsApp</p>
                     </div>
                 </div>
-                
-                <!-- Кнопка для открытия модального окна -->
-                <button class="contact-button" onclick="contactModal.showModal()">Связаться с нами</button>
             </div>
+            
+            <!-- Кнопка для открытия модального окна -->
+            <button class="contact-button" data-bs-toggle="modal" data-bs-target="#contactModal">Связаться с нами</button>
         </div>
         
         <nav class="navigation">
@@ -292,63 +282,71 @@
     </div>
 
     <!-- Модальное окно для формы обратной связи -->
-    <dialog id="contactModal">
-        <div class="modal-header">
-            <h2>Форма обратной связи</h2>
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="contactModalLabel">Форма обратной связи</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                
+                <div class="modal-body">
+                    <form id="feedbackForm">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Имя <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="name" name="name" required placeholder="Введите ваше имя">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Телефон <span class="required">*</span></label>
+                            <input type="tel" class="form-control" id="phone" name="phone" required placeholder="+7 (XXX) XXX-XX-XX">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Электронная почта <span class="required">*</span></label>
+                            <input type="email" class="form-control" id="email" name="email" required placeholder="example@mail.ru">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Категория обращения <span class="required">*</span></label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="">Выберите категорию</option>
+                                <option value="technical">Техническая поддержка</option>
+                                <option value="commercial">Коммерческое предложение</option>
+                                <option value="cooperation">Сотрудничество</option>
+                                <option value="complaint">Жалоба</option>
+                                <option value="suggestion">Предложение</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Текст обращения <span class="required">*</span></label>
+                            <textarea class="form-control" id="message" name="message" required placeholder="Опишите вашу проблему или вопрос..." rows="4"></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                            <button type="submit" class="btn btn-primary">Отправить</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
-        
-        <div class="modal-content">
-            <form id="feedbackForm" method="dialog">
-                <div class="form-group">
-                    <label for="name">Имя <span class="required">*</span></label>
-                    <input type="text" id="name" name="name" required placeholder="Введите ваше имя">
-                </div>
+    </div>
 
-                <div class="form-group">
-                    <label for="phone">Телефон <span class="required">*</span></label>
-                    <input type="tel" id="phone" name="phone" required placeholder="+7 (XXX) XXX-XX-XX">
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Электронная почта <span class="required">*</span></label>
-                    <input type="email" id="email" name="email" required placeholder="example@mail.ru">
-                </div>
-
-                <div class="form-group">
-                    <label for="category">Категория обращения <span class="required">*</span></label>
-                    <select id="category" name="category" required>
-                        <option value="">Выберите категорию</option>
-                        <option value="technical">Техническая поддержка</option>
-                        <option value="commercial">Коммерческое предложение</option>
-                        <option value="cooperation">Сотрудничество</option>
-                        <option value="complaint">Жалоба</option>
-                        <option value="suggestion">Предложение</option>
-                        <option value="other">Другое</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="message">Текст обращения <span class="required">*</span></label>
-                    <textarea id="message" name="message" required placeholder="Опишите вашу проблему или вопрос..."></textarea>
-                </div>
-
-                <div class="modal-actions">
-                    <button type="button" class="modal-btn modal-btn-secondary" onclick="contactModal.close();">Отмена</button>
-                    <button type="button" class="modal-btn modal-btn-primary" onclick="submitForm()">Отправить</button>
-                </div>
-            </form>
-        </div>
-    </dialog>
-
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         // Функция для отправки формы
-        function submitForm() {
-            const form = document.getElementById('feedbackForm');
-            const formData = new FormData(form);
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
             
             // Простая валидация
-            if (!form.checkValidity()) {
-                form.reportValidity();
+            if (!this.checkValidity()) {
+                this.reportValidity();
                 return;
             }
 
@@ -368,24 +366,11 @@
             alert('Спасибо! Ваше обращение отправлено. Мы свяжемся с вами в ближайшее время.');
             
             // Закрываем модальное окно
-            contactModal.close();
+            const modal = bootstrap.Modal.getInstance(document.getElementById('contactModal'));
+            modal.hide();
             
             // Очищаем форму
-            form.reset();
-        }
-
-        // Закрытие модального окна по клику на фон
-        document.getElementById('contactModal').addEventListener('click', function(event) {
-            if (event.target === this) {
-                this.close();
-            }
-        });
-
-        // Обработка отправки формы через Enter (предотвращаем стандартное поведение)
-        document.getElementById('feedbackForm').addEventListener('keypress', function(event) {
-            if (event.key === 'Enter' && event.target.type !== 'textarea') {
-                event.preventDefault();
-            }
+            this.reset();
         });
     </script>
 </body>

@@ -4,30 +4,355 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Информация об авторе</title>
-    <link rel="stylesheet" href="style/styles.css">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .container {
+            max-width: 900px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid #e1e8ed;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 30px 40px;
+            margin-bottom: 25px;
+            text-align: center;
+            border-radius: 0;
+        }
+        
+        .header h1 {
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 0;
+        }
+        
+        .author-info {
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            color: #2c3e50;
+            font-weight: 600;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.1);
+            border: 1px solid #e1e8ed;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            padding-left: 15px;
+            border-left: 5px solid #3498db;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .mayon-block {
+            height: 100px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+            padding: 15px;
+            border: 2px solid transparent;
+        }
+        
+        .mayon-block:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(135deg, #2980b9, #1f618d);
+            border: 2px solid #3498db;
+        }
+        
+        .experience-item {
+            margin-bottom: 15px;
+            position: relative;
+            padding: 18px 20px;
+            background: linear-gradient(135deg, #f8fafc, #e8f4fd);
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .experience-item:hover {
+            transform: translateX(5px);
+            background: linear-gradient(135deg, #e8f4fd, #d4e7fa);
+        }
+        
+        .experience-item:before {
+            content: "▸";
+            position: absolute;
+            left: -12px;
+            color: #3498db;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 2px solid #e1e8ed;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-link {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+            border: 2px solid transparent;
+        }
+        
+        .nav-link:hover {
+            background: linear-gradient(135deg, #2980b9, #1f618d);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+            border: 2px solid #3498db;
+        }
+        
+        .nav-link.active {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            box-shadow: 0 4px 8px rgba(44, 62, 80, 0.3);
+        }
+        
+        .avatar {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #3498db;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(52, 152, 219, 0.4);
+        }
+        
+        .news-item, .goods-item {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e1e8ed;
+        }
+        
+        .news-item:hover, .goods-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.2);
+            background: linear-gradient(135deg, #f8fafc, #e8f4fd);
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e1e8ed;
+        }
+        
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 17px;
+            padding: 12px 20px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-info strong {
+            color: #2c3e50;
+            font-weight: 700;
+        }
+        
+        .contact-item {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e1e8ed;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.2);
+        }
+        
+        .contact-button {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 30px auto 0;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.3);
+        }
+        
+        .contact-button:hover {
+            background: linear-gradient(135deg, #2980b9, #1f618d);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .header {
+                padding: 25px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-link {
+                width: 100%;
+                max-width: 250px;
+                text-align: center;
+            }
+            
+            .avatar {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .header h1 {
+                font-size: 26px;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .author-info {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 20px;
+            }
+            
+            .avatar {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <div class="container">
+    <div class="container py-4">
         <div class="header">
-            <h1>Информация об авторе</h1>
+            <h1 class="mb-0">Информация об авторе</h1>
         </div>
         
-        <div class="avtar_block">
+        <div class="row justify-content-center mb-4">
+            <div class="col-12 text-center">
                 <div class="author-info">
-    Ильин Семен Викторович<br>
-            ЭФБО-11-24  
+                    Ильин Семен Викторович<br>
+                    ЭФБО-11-24  
                 </div>
-        <img class="avatar" src="images/1.jpg" alt="">
-        
+                <img class="avatar" src="images/1.jpg" alt="Аватар">
+            </div>
         </div>
     
         <div class="section">
             <div class="section-title">Обо мне:</div>
-            <div class="mayon-blocks">
-                <div class="mayon-block">люблю спать</div>
-                <div class="mayon-block">люблю есть</div>
-                <div class="mayon-block">люблю играить в пк</div>
-                <div class="mayon-block">люблю отдыхать</div>
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-3">
+                    <div class="mayon-block">люблю спать</div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-3">
+                    <div class="mayon-block">люблю есть</div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-3">
+                    <div class="mayon-block">люблю играть в пк</div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-3">
+                    <div class="mayon-block">люблю отдыхать</div>
+                </div>
             </div>
         </div>
         
@@ -41,11 +366,14 @@
         </div>
         
         <nav class="navigation">
-            <a href="/" class="nav-link active">Главная</a>
-           <a href="pages/news.html" class="nav-link">Новости</a>
+            <a href="index.html" class="nav-link active">Главная</a>
+            <a href="pages/news.html" class="nav-link">Новости</a>
             <a href="pages/goods.html" class="nav-link">Товары</a>
             <a href="pages/contacts.html" class="nav-link">Контакты</a>
         </nav>
     </div>
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
